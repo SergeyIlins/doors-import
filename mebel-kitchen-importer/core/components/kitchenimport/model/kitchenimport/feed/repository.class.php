@@ -262,7 +262,7 @@ class KitchenImportRepository
             }
 
             if ($this->modx->exec('COMMIT') === false) { throw new RuntimeException('Could not commit staging transaction.'); }
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->modx->exec('ROLLBACK');
             throw $e;
         }
