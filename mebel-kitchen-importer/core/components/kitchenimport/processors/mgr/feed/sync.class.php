@@ -11,7 +11,7 @@ class KitchenImportFeedSyncProcessor extends modProcessor
             if (!$service) { return $this->failure('Kitchen Importer service could not be loaded.'); }
             $result = $service->syncFeed();
             return $this->success($result['message'],$result);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->modx->log(modX::LOG_LEVEL_ERROR,'[kitchenimport] '.$e->getMessage());
             return $this->failure($e->getMessage());
         }
