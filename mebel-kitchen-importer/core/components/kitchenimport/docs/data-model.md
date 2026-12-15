@@ -15,7 +15,7 @@ categories, color_groups, colors, trademarks, properties, property_values, attri
 - is_module: marks a product that can be attached to another product.
 - modules[]: composition links; each entry has module id, quantity, and position.
 - option_to: points from an option product to its base product; separate from modules[].
-- properties[]: property/value IDs.
+- properties[]: property/value IDs. Each property definition can be marked is_accessory; this means the value is shown in the supplier site's “Комплектующие” tab. It is a property-display flag, not the same thing as modules[].
 - attributes[]: attribute/value IDs for products combined into options.
 - analogs[]: analog product IDs.
 
