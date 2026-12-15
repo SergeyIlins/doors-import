@@ -33,8 +33,8 @@ $builder = new modPackageBuilder($modx);
 $builder->createPackage('kitchenimport', '0.1.0', 'alpha1');
 $builder->registerNamespace('kitchenimport', false, true, '{core_path}components/kitchenimport/');
 
-$coreSource = $projectRoot . 'core/components/kitchenimport';
-$assetsSource = $projectRoot . 'assets/components/kitchenimport';
+$coreSource = rtrim($projectRoot . 'core/components/kitchenimport', DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+$assetsSource = rtrim($projectRoot . 'assets/components/kitchenimport', DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 $resolverSource = $projectRoot . '_build/resolvers/tables.resolver.php';
 foreach (array($coreSource, $assetsSource, $resolverSource) as $path) {
     if (!file_exists($path)) {
