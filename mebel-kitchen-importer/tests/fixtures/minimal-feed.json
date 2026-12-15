@@ -1,0 +1,45 @@
+{
+  "categories": [
+    {"id": 10, "title": "Кухни", "parent_id": null, "position": 1},
+    {"id": 20, "title": "Модули", "parent_id": null, "position": 2}
+  ],
+  "color_groups": [{"id": 1, "title": "Декоры", "position": 1}],
+  "colors": [{"id": 101, "color_group_id": 1, "title": "Белый матовый", "picture": null, "position": 1}],
+  "trademarks": [{"id": 1, "title": "Mebel", "picture": null}],
+  "properties": [{"id": 1, "title": "Материал фасада", "is_accessory": false, "is_color": false, "position": 1}],
+  "property_values": [{"id": 11, "property_id": 1, "color_id": null, "title": "МДФ"}],
+  "attributes": [{"id": 1, "title": "Ширина", "position": 1}],
+  "attribute_values": [{"id": 1011, "attribute_id": 1, "title": "600", "position": 1}],
+  "products": [
+    {
+      "id": 1000, "category_id": 10, "color_id": 101, "trademark_id": 1, "option_to": null,
+      "title": "Кухня Тестовая", "url": "https://mebel.com/test/kitchen", "vendor_code": "K-1000",
+      "pictures": {"large": "https://mebel.com/image/kitchen.jpg", "normal": null, "small": null},
+      "is_hit": false, "is_module": false, "position": 1,
+      "price": 100000, "price_dealer": 80000, "discount": 10, "discount_dealer": 5, "label": "Новинка",
+      "modules": [{"id": 2000, "quantity": 1, "position": 1}, {"id": 2001, "quantity": 2, "position": 2}],
+      "categories": [], "properties": [{"id": 1, "value_id": 11}], "attributes": [{"id": 1, "value_id": 1011}], "analogs": [{"id": 1001}]
+    },
+    {
+      "id": 2000, "category_id": null, "color_id": 101, "trademark_id": 1, "option_to": null,
+      "title": "Модуль нижний 600", "url": "https://mebel.com/test/module-600", "vendor_code": "M-2000",
+      "pictures": {"large": null, "normal": null, "small": null}, "is_hit": false, "is_module": true, "position": 1,
+      "price": 9000, "price_dealer": 7000, "discount": 0, "discount_dealer": 0, "label": "",
+      "modules": [], "categories": [{"id": 20, "position": 1}], "properties": [], "attributes": [], "analogs": []
+    },
+    {
+      "id": 2001, "category_id": null, "color_id": 101, "trademark_id": 1, "option_to": null,
+      "title": "Фасад для модуля 600", "url": "https://mebel.com/test/facade-600", "vendor_code": "M-2001",
+      "pictures": {"large": null, "normal": null, "small": null}, "is_hit": false, "is_module": true, "position": 2,
+      "price": 2500, "price_dealer": 2000, "discount": 0, "discount_dealer": 0, "label": "",
+      "modules": [], "categories": [{"id": 20, "position": 2}], "properties": [], "attributes": [], "analogs": []
+    },
+    {
+      "id": 1001, "category_id": 10, "color_id": 101, "trademark_id": 1, "option_to": 1000,
+      "title": "Кухня Тестовая — другой вариант", "url": "https://mebel.com/test/kitchen-option", "vendor_code": "K-1001",
+      "pictures": {"large": null, "normal": null, "small": null}, "is_hit": false, "is_module": false, "position": 2,
+      "price": 110000, "price_dealer": 85000, "discount": 0, "discount_dealer": 0, "label": "",
+      "modules": [], "categories": [], "properties": [], "attributes": [{"id": 1, "value_id": 1011}], "analogs": [{"id": 1000}]
+    }
+  ]
+}
