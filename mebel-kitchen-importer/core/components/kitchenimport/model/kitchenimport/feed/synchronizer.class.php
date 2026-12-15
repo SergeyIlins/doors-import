@@ -36,7 +36,7 @@ class KitchenImportFeedSynchronizer
             $message = 'Feed validated and staged successfully.';
             $this->repository->finishRun($runId, 'success', $message, $stats);
             return array('success' => true, 'message' => $message, 'stats' => $stats, 'warnings' => $validated['warnings']);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->repository->finishRun($runId, 'failed', $e->getMessage(), $validated['stats']);
             throw $e;
         }
