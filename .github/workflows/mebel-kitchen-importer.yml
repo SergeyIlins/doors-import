@@ -1,0 +1,33 @@
+name: Mebel kitchen importer checks
+
+on:
+  push:
+    branches:
+      - feature/mebel-kitchen-importer
+  pull_request:
+    branches:
+      - main
+      - feature/mebel-kitchen-importer
+
+jobs:
+  php-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 7.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Lint component PHP files
+        shell: bash
+        run: |
+          set -euo pipefail
+          find mebel-kitchen-importer -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run feed validator tests
+        working-directory: mebel-kitchen-importer
+        run: php tests/run-validator.php
