@@ -53,6 +53,16 @@ class KitchenImportFeedValidator
                 }
             }
         }
+        foreach ($data['property_values'] as $index => $value) {
+            if (!isset($value['property_id']) || !is_numeric($value['property_id'])) {
+                $errors[] = 'property_values[' . $index . '] has no valid property_id.';
+            }
+        }
+        foreach ($data['attribute_values'] as $index => $value) {
+            if (!isset($value['attribute_id']) || !is_numeric($value['attribute_id'])) {
+                $errors[] = 'attribute_values[' . $index . '] has no valid attribute_id.';
+            }
+        }
         if (!empty($errors)) {
             throw new RuntimeException('Feed validation failed: ' . implode('; ', $errors));
         }
