@@ -18,6 +18,14 @@ class KitchenImportFeedValidator
 
         $errors = array();
         $warnings = array();
+
+        /* The published schema uses snake_case; accept camelCase too. */
+        if (!array_key_exists('attribute_values', $data) &&
+            isset($data['attributeValues']) && is_array($data['attributeValues'])) {
+            $data['attribute_values'] = $data['attributeValues'];
+            $warnings[] = 'Found attributeValues; normalized to attribute_values.';
+        }
+
         foreach ($this->arrayKeys as $key) {
             if (!array_key_exists($key, $data)) {
                 if ($key === 'products' || $key === 'categories') {
@@ -31,16 +39,19 @@ class KitchenImportFeedValidator
             }
         }
 
-        // Accept a camelCase producer variant as a compatibility fallback.
-        if (!isset($data['attribute_values']) && isset($data['attributeValues']) && is_array($data['attributeValues'])) {
-            $data['attribute_values'] = $data['attributeValues'];
-            $warnings[] = 'Found attributeValues; normalized to attribute_values.';
-        }
         if (!empty($errors)) {
             throw new RuntimeException('Feed validation failed: ' . implode('; ', $errors));
         }
         if (count($data['products']) < 1) {
             throw new RuntimeException('Feed contains no products. Previous staging snapshot was not changed.');
+        }
+
+        foreach (array('categories','color_groups','colors','trademarks','properties','property_values','attributes','attribute_values') as $listName) {
+            foreach ($data[$listName] as $index => $item) {
+                if (!is_array($item) || !isset($item['id']) || !is_numeric($item['id']) || (int)$item['id'] <= 0) {
+                    $errors[] = $listName . '[' . $index . '] has no valid positive id.';
+                }
+            }
         }
 
         $productIds = array();
@@ -53,6 +64,7 @@ class KitchenImportFeedValidator
                 $errors[] = 'products[' . $index . '] has no valid positive id.';
                 continue;
             }
+
             $id = (string)(int)$product['id'];
             if (isset($productIds[$id])) {
                 $errors[] = 'Duplicate product id: ' . $id;
@@ -64,21 +76,42 @@ class KitchenImportFeedValidator
                     $errors[] = 'Product ' . $id . ': ' . $relationKey . ' must be an array when present.';
                 }
             }
-            if (isset($product['modules']) && is_array($product['modules'])) {
-                foreach ($product['modules'] as $relationIndex => $module) {
-                    if (!is_array($module) || !isset($module['id']) || !is_numeric($module['id'])) {
-                        $errors[] = 'Product ' . $id . ': modules[' . $relationIndex . '] has no valid id.';
-                        continue;
-                    }
-                    if (isset($module['quantity']) && $module['quantity'] !== '' && !is_numeric($module['quantity'])) {
-                        $errors[] = 'Product ' . $id . ': modules[' . $relationIndex . '] quantity is not numeric.';
-                    }
-                    if (isset($module['position']) && $module['position'] !== '' && !is_numeric($module['position'])) {
-                        $errors[] = 'Product ' . $id . ': modules[' . $relationIndex . '] position is not numeric.';
+            if (isset($product['option_to']) && $product['option_to'] !== null && $product['option_to'] !== '' &&
+                !is_numeric($product['option_to'])) {
+                $errors[] = 'Product ' . $id . ': option_to must be a numeric product ID.';
+            }
+
+            foreach (isset($product['modules']) && is_array($product['modules']) ? $product['modules'] : array() as $relationIndex => $module) {
+                if (!is_array($module) || !isset($module['id']) || !is_numeric($module['id'])) {
+                    $errors[] = 'Product ' . $id . ': modules[' . $relationIndex . '] has no valid id.';
+                    continue;
+                }
+                foreach (array('quantity','position') as $numericField) {
+                    if (isset($module[$numericField]) && $module[$numericField] !== '' && !is_numeric($module[$numericField])) {
+                        $errors[] = 'Product ' . $id . ': modules[' . $relationIndex . '] ' . $numericField . ' is not numeric.';
                     }
                 }
             }
+
+            foreach (array('categories' => 'category', 'properties' => 'property', 'attributes' => 'attribute') as $relationKey => $relationType) {
+                foreach (isset($product[$relationKey]) && is_array($product[$relationKey]) ? $product[$relationKey] : array() as $relationIndex => $relation) {
+                    if (!is_array($relation) || !isset($relation['id']) || !is_numeric($relation['id'])) {
+                        $errors[] = 'Product ' . $id . ': ' . $relationKey . '[' . $relationIndex . '] has no valid id.';
+                        continue;
+                    }
+                    if ($relationType !== 'category' && (!isset($relation['value_id']) || !is_numeric($relation['value_id']))) {
+                        $errors[] = 'Product ' . $id . ': ' . $relationKey . '[' . $relationIndex . '] has no valid value_id.';
+                    }
+                }
+            }
+            foreach (isset($product['analogs']) && is_array($product['analogs']) ? $product['analogs'] : array() as $relationIndex => $analog) {
+                $analogId = is_array($analog) && isset($analog['id']) ? $analog['id'] : $analog;
+                if (!is_numeric($analogId)) {
+                    $errors[] = 'Product ' . $id . ': analogs[' . $relationIndex . '] has no valid product id.';
+                }
+            }
         }
+
         if (!empty($errors)) {
             throw new RuntimeException('Feed validation failed: ' . implode('; ', $errors));
         }
