@@ -9,7 +9,7 @@ class KitchenImportFeedStatusProcessor extends modProcessor
         try {
             $service = $this->modx->getService('kitchenimport','KitchenImport',MODX_CORE_PATH.'components/kitchenimport/model/');
             return $this->success('Kitchen staging status.',$service->getStatus());
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $this->modx->log(modX::LOG_LEVEL_ERROR,'[kitchenimport] '.$e->getMessage());
             return $this->failure($e->getMessage());
         }
