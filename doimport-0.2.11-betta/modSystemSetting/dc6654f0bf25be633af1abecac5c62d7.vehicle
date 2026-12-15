@@ -1,0 +1,17 @@
+<?php return array (
+  'unique_key' => 'key',
+  'preserve_keys' => true,
+  'update_object' => false,
+  'related_objects' => false,
+  'namespace' => 'doimport',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '13270259699d210b6a900dbbe66cf905',
+  'package' => 'modx',
+  'class' => 'modSystemSetting',
+  'signature' => 'dc6654f0bf25be633af1abecac5c62d7',
+  'native_key' => 'doimport_limit',
+  'object' => '{"key":"doimport_limit","value":30,"xtype":"numberfield","namespace":"doimport","area":"doimport_main","editedon":null}',
+);

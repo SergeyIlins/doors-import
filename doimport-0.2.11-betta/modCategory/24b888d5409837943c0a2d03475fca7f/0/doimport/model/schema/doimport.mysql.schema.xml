@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model package="doimport" baseClass="xPDOObject" platform="mysql" defaultEngine="MyISAM" phpdoc-package="doimport"
+       version="1.1">
+
+    <object class="doImportItem" table="doimport_items" extends="xPDOSimpleObject">
+        <field key="type" dbtype="varchar" precision="100" phptype="string" null="false" default=""/>
+        <field key="name" dbtype="varchar" precision="100" phptype="string" null="true" default=""/>
+        <field key="itvalue" dbtype="varchar" precision="100" phptype="string" null="true" default=""/>
+        <field key="description" dbtype="text" phptype="string" null="true" default=""/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doimportCats" table="doimport_cats" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_parent" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="catname" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="site_id" dbtype="int" precision="11" phptype="integer" null="true"  default="0"/>
+        <field key="price_coef" dbtype="int" precision="11" phptype="integer" null="true"  default="100"/>
+        <field key="truename" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="0"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doimportOpts" table="doimport_opts" extends="xPDOSimpleObject">
+        <field key="opt_type" dbtype="varchar" precision="255" phptype="string" null="false" />
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_parent" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="opt_name" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="opt_more" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="opt_poz" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="0"/>
+    </object>
+    <object class="doImportParts" table="doimport_parts" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_parent" dbtype="varchar" precision="255" phptype="string" null="true" />
+        <field key="ext_value" dbtype="mediumtext" phptype="string" null="true" default=""/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doImportAcces" table="doimport_acces" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_value" dbtype="mediumtext" phptype="string" null="true" default=""/>
+        <field key="site_id" dbtype="int" precision="11" phptype="integer" null="true" default="0"/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doImportColors" table="doimport_colors" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_value" dbtype="mediumtext" phptype="string" null="true" default=""/>
+        <field key="site_id" dbtype="int" precision="11" phptype="integer" null="true" default="0"/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doImportProps" table="doimport_props" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_title" dbtype="mediumtext" phptype="string" null="true" default=""/>
+        <field key="tv_name" dbtype="varchar" precision="255" phptype="string" null="true"/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+    <object class="doImportFurn" table="doimport_furns" extends="xPDOSimpleObject">
+        <field key="ext_id" dbtype="int" precision="11" phptype="integer" null="true" />
+        <field key="ext_title" dbtype="mediumtext" phptype="string" null="true" default=""/>
+        <field key="active" dbtype="tinyint" precision="1" phptype="boolean" null="true" default="1"/>
+        <index alias="active" name="active" primary="false" unique="false" type="BTREE">
+            <column key="active" length="" collation="A" null="false"/>
+        </index>
+    </object>
+
+</model>

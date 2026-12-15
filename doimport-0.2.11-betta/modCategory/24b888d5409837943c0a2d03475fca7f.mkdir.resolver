@@ -1,0 +1,23 @@
+<?php
+/** @var xPDOTransport $transport */
+/** @var array $options */
+/** @var modX $modx */
+if ($transport->xpdo) {
+    $modx =& $transport->xpdo;
+
+    // $dev = MODX_BASE_PATH . 'Extras/im1CtoMS2/';
+    /** @var xPDOCacheManager $cache */
+    $_sdr = MODX_BASE_PATH;
+    $cache = $modx->getCacheManager();
+    $file1c = '/assets/imdorsfiles';
+    $file1cAR = explode('/', $file1c);
+    $Dir = '';
+    foreach ($file1cAR as $key => $MD) {
+        $Dir .= $MD.'/';
+        if (!is_dir($_sdr.$Dir)) {
+            mkdir($_sdr.$Dir, 0777);
+        }
+    }
+}
+
+return true;

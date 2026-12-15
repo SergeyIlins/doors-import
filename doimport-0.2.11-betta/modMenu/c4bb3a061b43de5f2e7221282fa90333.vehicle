@@ -1,0 +1,17 @@
+<?php return array (
+  'preserve_keys' => true,
+  'update_object' => true,
+  'unique_key' => 'text',
+  'related_objects' => true,
+  'namespace' => 'doimport',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '1f18fada0efa465c53c3626d3b71dd55',
+  'package' => 'modx',
+  'class' => 'modMenu',
+  'signature' => 'c4bb3a061b43de5f2e7221282fa90333',
+  'native_key' => 'doimport',
+  'object' => '{"text":"doimport","parent":"components","action":"home","description":"doimport_menu_desc","icon":"","menuindex":0,"params":"","handler":"","permissions":"","namespace":"doimport"}',
+);

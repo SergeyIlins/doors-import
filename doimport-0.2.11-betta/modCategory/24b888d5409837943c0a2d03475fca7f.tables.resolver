@@ -1,0 +1,151 @@
+<?php
+/** @var xPDOTransport $transport */
+/** @var array $options */
+/** @var modX $modx */
+if ($transport->xpdo) {
+    $modx =& $transport->xpdo;
+
+    switch ($options[xPDOTransport::PACKAGE_ACTION]) {
+        case xPDOTransport::ACTION_INSTALL:
+        case xPDOTransport::ACTION_UPGRADE:
+            $modx->addPackage('doimport', MODX_CORE_PATH . 'components/doimport/model/');
+            $manager = $modx->getManager();
+            $objects = [];
+            $schemaFile = MODX_CORE_PATH . 'components/doimport/model/schema/doimport.mysql.schema.xml';
+            if (is_file($schemaFile)) {
+                $schema = new SimpleXMLElement($schemaFile, 0, true);
+                if (isset($schema->object)) {
+                    foreach ($schema->object as $obj) {
+                        $objects[] = (string)$obj['class'];
+                    }
+                }
+                unset($schema);
+            }
+            foreach ($objects as $class) {
+                $table = $modx->getTableName($class);
+                $sql = "SHOW TABLES LIKE '" . trim($table, '`') . "'";
+                $stmt = $modx->prepare($sql);
+                $newTable = true;
+                if ($stmt->execute() && $stmt->fetchAll()) {
+                    $newTable = false;
+                }
+                // If the table is just created
+                if ($newTable) {
+                    $manager->createObjectContainer($class);
+                } else {
+                    // If the table exists
+                    // 1. Operate with tables
+                    $tableFields = [];
+                    $c = $modx->prepare("SHOW COLUMNS IN {$modx->getTableName($class)}");
+                    $c->execute();
+                    while ($cl = $c->fetch(PDO::FETCH_ASSOC)) {
+                        $tableFields[$cl['Field']] = $cl['Field'];
+                    }
+                    foreach ($modx->getFields($class) as $field => $v) {
+                        if (in_array($field, $tableFields)) {
+                            unset($tableFields[$field]);
+                            $manager->alterField($class, $field);
+                        } else {
+                            $manager->addField($class, $field);
+                        }
+                    }
+                    foreach ($tableFields as $field) {
+                        $manager->removeField($class, $field);
+                    }
+                    // 2. Operate with indexes
+                    $indexes = [];
+                    $c = $modx->prepare("SHOW INDEX FROM {$modx->getTableName($class)}");
+                    $c->execute();
+                    while ($row = $c->fetch(PDO::FETCH_ASSOC)) {
+                        $name = $row['Key_name'];
+                        if (!isset($indexes[$name])) {
+                            $indexes[$name] = [$row['Column_name']];
+                        } else {
+                            $indexes[$name][] = $row['Column_name'];
+                        }
+                    }
+                    foreach ($indexes as $name => $values) {
+                        sort($values);
+                        $indexes[$name] = implode(':', $values);
+                    }
+                    $map = $modx->getIndexMeta($class);
+                    // Remove old indexes
+                    foreach ($indexes as $key => $index) {
+                        if (!isset($map[$key])) {
+                            if ($manager->removeIndex($class, $key)) {
+                                $modx->log(modX::LOG_LEVEL_INFO, "Removed index \"{$key}\" of the table \"{$class}\"");
+                            }
+                        }
+                    }
+                    // Add or alter existing
+                    foreach ($map as $key => $index) {
+                        ksort($index['columns']);
+                        $index = implode(':', array_keys($index['columns']));
+                        if (!isset($indexes[$key])) {
+                            if ($manager->addIndex($class, $key)) {
+                                $modx->log(modX::LOG_LEVEL_INFO, "Added index \"{$key}\" in the table \"{$class}\"");
+                            }
+                        } else {
+                            if ($index != $indexes[$key]) {
+                                if ($manager->removeIndex($class, $key) && $manager->addIndex($class, $key)) {
+                                    $modx->log(modX::LOG_LEVEL_INFO,
+                                        "Updated index \"{$key}\" of the table \"{$class}\""
+                                    );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            /**
+             * insert data to creat table
+            */
+            $path = MODX_CORE_PATH.'components/doimport/sql_data/';
+             // Add insert data
+            $insert_files = scandir($path);
+            $insert_data = [];
+            foreach ($insert_files as $F) {
+                if (!in_array($F, ['..', '.']) ) {
+                    if (in_array($F[0], ['_', '.'])) {
+                        continue;
+                    }
+                    $insert_data = include($path . $F);
+                    foreach ($insert_data['rows'] as $R) {
+                        if (isset($insert_data['unic_key'])) {
+                            $unic = true;
+                            if (is_array($insert_data['unic_key']) ) {
+                                $q_arr = [];
+                                foreach ($insert_data['unic_key'] as $ukey => $un) {
+                                    $q_arr[] = [$un => $R[$un]];
+                                }
+                                if( $modx->getCount($insert_data['model_name'], $q_arr) ) {
+                                    $unic = false;
+                                }    
+                            } else {
+                                if( $modx->getCount($insert_data['model_name'], [ $insert_data['unic_key'] => $R[$insert_data['unic_key']] ]) ) {
+                                    $unic = false;
+                                }    
+                            }
+                            if($unic) 
+                            {
+                                $_res = $modx->newObject($insert_data['model_name']);
+                                $_res->fromArray($R);
+                                $_res->save();
+                            }
+                        }
+                    }
+                }
+            }
+
+
+
+
+
+            break;
+
+        case xPDOTransport::ACTION_UNINSTALL:
+            break;
+    }
+}
+
+return true;

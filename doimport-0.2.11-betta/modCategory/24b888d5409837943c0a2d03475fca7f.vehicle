@@ -1,0 +1,47 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => true,
+  'related_object_attributes' => 
+  array (
+  ),
+  'namespace' => 'doimport',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"doimport-0.2.11-betta\\/modCategory\\/24b888d5409837943c0a2d03475fca7f\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/\';","name":"doimport"}',
+    ),
+    1 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"doimport-0.2.11-betta\\/modCategory\\/24b888d5409837943c0a2d03475fca7f\\/1\\/","target":"return MODX_ASSETS_PATH . \'components\\/\';","name":"doimport"}',
+    ),
+    2 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"doimport-0.2.11-betta\\/modCategory\\/24b888d5409837943c0a2d03475fca7f.mkdir.resolver","type":"php","name":"mkdir"}',
+    ),
+    3 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"doimport-0.2.11-betta\\/modCategory\\/24b888d5409837943c0a2d03475fca7f.symlinks.resolver","type":"php","name":"symlinks"}',
+    ),
+    4 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"doimport-0.2.11-betta\\/modCategory\\/24b888d5409837943c0a2d03475fca7f.tables.resolver","type":"php","name":"tables"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_package' => 'transport',
+  'vehicle_class' => 'xPDOObjectVehicle',
+  'guid' => '86af20db15244dc3a9ac02ffad09dc3a',
+  'package' => 'modx',
+  'class' => 'modCategory',
+  'signature' => '24b888d5409837943c0a2d03475fca7f',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"doImport","rank":0}',
+);
